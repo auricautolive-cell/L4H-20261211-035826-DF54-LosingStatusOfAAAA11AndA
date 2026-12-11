@@ -24,6 +24,30 @@
           "value": "这回答了 BGK 问题6在单部分输入下的情形（填充成立当且仅当该部分的大小为一或为偶数），并说明对每个不小于三的奇数部分大小，添加两个单位部分的逆命题不成立；同时记录了在三个部分均为一的分拆处的修正。\n\n这些是本文联合归纳中三部分行的特例。单个部分总可通过删去该行走到空分拆，故必胜。"
         }
       },
+      "review": {
+        "boundary_cases": "$a=1$: $[1,1,1]\\in\\mathcal N$ (the corrected exception to BGK Theorem 11).",
+        "correspondence": {
+          "conclusion": "$[a,a,a]\\in\\mathcal P\\iff(a>1\\wedge a\\text{ odd})$; $[a,1,1]\\in\\mathcal P\\iff(a>1\\wedge a\\text{ odd})$; $[a]\\notin\\mathcal P$. The stated consequences (Question 6 for one-part inputs holds iff $a=1$ or $a$ even; the converse for appending two unit parts fails for odd $a\\ge3$) follow immediately.",
+          "correspondence": "For every `1 ≤ a` the Lean asserts `crimLosing [a,a,a] ↔ 1 < a ∧ Odd a`, `crimLosing [a,1,1] ↔ 1 < a ∧ Odd a` and `¬ crimLosing [a]`, which is literally the source's 'both [a,a,a] and [a,1,1] are losing exactly when a>1 is odd, whereas [a] is always winning'. The a=1 boundary ([1,1,1] winning, the corrected BGK Theorem 11 exception) is covered by the iff.",
+          "definitions": "CRIM and $\\mathcal P$ as in c1.",
+          "hypotheses": "$a\\ge1$.",
+          "reviewer": "site-review-YgxgS8beWftBDEPHi88V8Rlm1vYIDlIljxzgEDplfLY",
+          "scope": "Original curated target direct-dc09bb337752e7c029c33493 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "CRIM and $\\mathcal P$ as in the four-part classification (a move deletes one row or one column of the Young diagram; the player unable to move loses). Statement: for every $a\\ge1$, $[a,a,a]\\in\\mathcal P$ iff $a>1$ and $a$ is odd; $[a,1,1]\\in\\mathcal P$ iff $a>1$ and $a$ is odd; and $[a]\\notin\\mathcal P$. In particular $[1,1,1]\\in\\mathcal N$."
+        },
+        "dependencies": "The corrected three-part row of $P^*$ (proved in the note's induction; correction due to Mehat Corollary 25).",
+        "domains": "$a$ a natural number.",
+        "evidence": {
+          "audit_sha256": "4e988e7c9196938f0ec5aedde00be6b7e6ba670202573ad1cacdb6a250a3ffce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3a5b8db7064a1d1a4c3d489f1932aa14ac6f143c379325275eb389c1de554ed"
+        },
+        "nonvacuity": "$a=3$ gives $[3,3,3],[3,1,1]\\in\\mathcal P$; $a=1,2$ give winning positions.",
+        "preparer": "site-publication-721cf7c9d3916263304f8762d9c42bfda6f1396b",
+        "reviewer": "site-review-YgxgS8beWftBDEPHi88V8Rlm1vYIDlIljxzgEDplfLY",
+        "source_sha256": "528691272ee5afc6f6a89760f6352002904aaf6ab96e5b11556dd3c146748bdb",
+        "target_digest": "595381f3e33f80f4dfa5b89d51f9a7257f28dc64da1c1465a0935695aac8833c"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "721cf7c9d3916263304f8762d9c42bfda6f1396b",
         "sha256": "528691272ee5afc6f6a89760f6352002904aaf6ab96e5b11556dd3c146748bdb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "595381f3e33f80f4dfa5b89d51f9a7257f28dc64da1c1465a0935695aac8833c"
     }
   }
